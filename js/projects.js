@@ -1,0 +1,198 @@
+// Everything shown in the project list, project pages and tech stack.
+//
+// id        address of the project page and name of its picture in images/projects/
+// colour    background behind the picture
+// tall      true for a square card
+// platform  true to show it in the "Platform work" list, not as a card
+// demo      name of a demo in js/demos.js
+// repo      link to public code
+
+const projects = [
+  {
+    id: 'ims-corporate-actions',
+    name: 'IMS Corporate Actions',
+    role: 'Project lead and designer',
+    colour: '#12151c',
+    demo: 'corporateActions',
+    tech: ['Java', 'Spring Boot', 'SWIFT MT'],
+    problem: 'Dividends, offers and other company events reach investors through a strict sequence of messages. Each one has to be validated and tracked to the end.',
+    work: 'Led the project and designed its modules and message workflows. Built Spring Boot services for processing, validation and matching replies to the messages sent.',
+    parts: [
+      ['Validate', 'Check each SWIFT message against the standard.'],
+      ['Process', 'Apply the event and work out what comes next.'],
+      ['Reconcile', 'Match every reply and keep the status right.'],
+    ],
+  },
+  {
+    id: 'ims-gateway',
+    name: 'IMS Gateway',
+    role: 'Backend development',
+    colour: '#e3e7ef',
+    tall: true,
+    tech: ['Java', 'Spring Boot', 'Apache Camel', 'Flyway', 'MapStruct', 'AWS S3', 'SWIFT MT'],
+    problem: 'A messaging platform must know which institutions are allowed to exchange messages, and keep that up to date.',
+    work: 'Developed the reference data module of this SWIFT messaging platform, including the authorisations between institutions known as RMA.',
+    parts: [
+      ['Routes', 'Camel moves reference data in and out.'],
+      ['Service', 'Spring Boot manages the authorisations.'],
+      ['Storage', 'A versioned database, with files kept in the cloud.'],
+    ],
+  },
+  {
+    id: 'ims-case-management',
+    name: 'IMS Case Management',
+    role: 'Architecture and module design',
+    colour: '#12151c',
+    tech: ['SWIFT MT', 'PostgreSQL', 'Oracle'],
+    problem: 'When a payment or message raises a question, several systems need to work on the same case without each speaking its own language.',
+    work: 'Leading the architecture of a new platform that replaces an older one, with one shared message format between payments, gateway and cases.',
+    parts: [
+      ['One format', 'Every system exchanges the same canonical message.'],
+      ['Validate', 'Outgoing SWIFT messages are checked before they leave.'],
+      ['Deploy', 'Runs on PostgreSQL or Oracle.'],
+    ],
+  },
+  {
+    id: 'swift-reply-parser',
+    name: 'SWIFT reply parser',
+    role: 'Backend development',
+    colour: '#3d5bff',
+    demo: 'parser',
+    tech: ['Java', 'SWIFT MT'],
+    problem: 'Replies nest blocks inside blocks, so simple text matching is unreliable.',
+    work: 'Wrote a parser that tracks nesting depth as it reads, then reports whether a message was accepted or rejected.',
+    parts: [
+      ['Read', 'Go through the message one character at a time.'],
+      ['Track', 'Count how deep each block is nested.'],
+      ['Decide', 'Report accepted, rejected or unreadable.'],
+    ],
+  },
+  {
+    id: 'nims-trade-file-integrator',
+    name: 'NIMS and Trade File Integrator',
+    role: 'Development team lead',
+    colour: '#dfe3ea',
+    tech: ['Java', 'Spring Boot'],
+    problem: 'Securities operations depend on trade and financial data arriving complete and being processed on time.',
+    work: 'Led development across both systems: technical decisions, sprint planning, code reviews and the workflows that process trades.',
+    parts: [
+      ['Receive', 'Trade files and financial data come in.'],
+      ['Process', 'Workflows turn them into usable records.'],
+      ['Support', 'Root cause analysis when something goes wrong.'],
+    ],
+  },
+  {
+    id: 'mretail',
+    name: 'MRetail',
+    role: 'Java developer',
+    colour: '#e3e7ef',
+    tech: ['Java', 'Spring Boot', 'Spring Batch', 'Hibernate', 'Kafka', 'MySQL', 'Grafana', 'ELK', 'Jenkins', 'Ansible'],
+    problem: 'An enterprise retail platform has to handle inventory, orders and reporting at volume, and stay available.',
+    work: 'Developed Java microservices, Kafka integration and high-volume batch jobs. Built monitoring dashboards and supported production.',
+    parts: [
+      ['Build', 'Microservices for the retail platform.'],
+      ['Process', 'Spring Batch for large volumes of data.'],
+      ['Monitor', 'Custom Grafana and ELK dashboards.'],
+    ],
+  },
+  {
+    id: 'project-management-app',
+    name: 'Project Management App',
+    role: 'Full-stack personal project',
+    colour: '#3d5bff',
+    tall: true,
+    repo: 'https://github.com/subin125vk/Project_Management_App',
+    tech: ['Java', 'Spring Boot', 'Spring Security', 'React', 'MySQL'],
+    problem: 'A small team needs one place to keep projects and tasks, with a simple way to share progress.',
+    work: 'Built the whole application: a React interface, a Spring Boot API with token-based login, and export of a project summary to GitHub Gist.',
+    parts: [
+      ['Interface', 'React pages for projects and tasks.'],
+      ['API', 'Spring Boot, secured with JWT.'],
+      ['Export', 'Project summaries saved as a Gist.'],
+    ],
+  },
+  {
+    id: 'prison-management-system',
+    name: 'Prison Management System',
+    role: 'Full-stack internship project',
+    colour: '#c9d3ff',
+    repo: 'https://github.com/subin125vk/Prison_Management_System',
+    tech: ['Java', 'JSP', 'Hibernate', 'MySQL'],
+    problem: 'Records for inmates, staff and visitors need to be kept together and easy to update.',
+    work: 'Built a web application with separate dashboards for administrators and jailors, covering inmate, staff and visitor records.',
+    parts: [
+      ['Pages', 'JSP forms and dashboards.'],
+      ['Logic', 'Java classes for each type of record.'],
+      ['Data', 'Hibernate mapped to MySQL.'],
+    ],
+  },
+  {
+    id: 'single-sign-on-migration',
+    name: 'Single sign-on migration',
+    role: 'Identity and infrastructure',
+    colour: '#c9d3ff',
+    platform: true,
+    tech: ['Keycloak', 'PostgreSQL', 'Oracle', 'Apache httpd'],
+    problem: 'Moving a login system to a new database affects every application that depends on it.',
+    work: 'Carried out a Keycloak migration from Oracle to PostgreSQL, including its configuration and permissions.',
+    parts: [
+      ['Gateway', 'A web server receives the request.'],
+      ['Identity', 'Keycloak checks who is signing in.'],
+      ['Database', 'PostgreSQL holds users and settings.'],
+    ],
+  },
+  {
+    id: 'service-startup-ordering',
+    name: 'Service startup ordering',
+    role: 'Platform engineering',
+    colour: '#dfe3ea',
+    platform: true,
+    demo: 'startup',
+    tech: ['Java', 'Tomcat'],
+    problem: 'In a group of connected services, one that starts too early can fail.',
+    work: 'Built a reusable component that holds each service until the ones it needs are healthy, with no change to application code.',
+    parts: [
+      ['Start', 'The server begins to load.'],
+      ['Check', 'Wait for dependencies to report healthy.'],
+      ['Run', 'Start the application.'],
+    ],
+  },
+  {
+    id: 'event-streaming-deployment',
+    name: 'Event streaming and deployment',
+    role: 'Platform engineering',
+    colour: '#12151c',
+    platform: true,
+    demo: 'kafka',
+    tech: ['Kafka', 'Tomcat', 'PowerShell', 'Apache Camel'],
+    problem: 'Services that depend on each other need reliable messaging and releases that go the same way every time.',
+    work: 'Set up Kafka for messaging between services and automated deployment with scripts.',
+    parts: [
+      ['Publish', 'A service sends an event.'],
+      ['Stream', 'Kafka stores it in order.'],
+      ['Deploy', 'Scripts release services in the right sequence.'],
+    ],
+  },
+  {
+    id: 'secure-file-transfer',
+    name: 'Secure file transfer',
+    role: 'Integration',
+    colour: '#aab9ff',
+    platform: true,
+    tech: ['Apache Camel', 'FTPS'],
+    problem: 'Files moving between systems must be encrypted, and both sides must be trusted.',
+    work: 'Moved transfer routes to an encrypted protocol with certificate-based trust.',
+    parts: [
+      ['Collect', 'Pick up the file.'],
+      ['Encrypt', 'Protect it with TLS.'],
+      ['Deliver', 'Send it to a trusted server.'],
+    ],
+  },
+];
+
+const stack = [
+  { name: 'Application', tech: ['Java', 'Spring Boot', 'Spring Batch', 'Spring Security', 'Hibernate', 'MapStruct', 'React', 'JSP'] },
+  { name: 'Messaging', tech: ['SWIFT MT', 'ISO 20022', 'Apache Camel', 'Kafka', 'FTPS'] },
+  { name: 'Data and identity', tech: ['PostgreSQL', 'Oracle', 'MySQL', 'Flyway', 'Keycloak'] },
+  { name: 'Platform and operations', tech: ['AWS S3', 'Docker', 'Kubernetes', 'Tomcat', 'Apache httpd', 'Jenkins', 'Ansible', 'PowerShell', 'Grafana', 'ELK'] },
+];
