@@ -1,13 +1,13 @@
 // Everything shown in the project list, project pages and tech stack.
 //
-// id        address of the project page and name of its picture in images/projects/
+// id        address of the project page (/projects/<id>) and name of its picture in public/images/projects/
 // colour    background behind the picture
 // tall      true for a square card
 // platform  true to show it in the "Platform work" list, not as a card
-// demo      name of a demo in js/demos.js
+// demo      name of a demo in components/demos/index.jsx
 // repo      link to public code
 
-const projects = [
+export const projects = [
   {
     id: 'ims-corporate-actions',
     name: 'IMS Corporate Actions',
@@ -190,7 +190,7 @@ const projects = [
   },
 ];
 
-const stack = [
+export const stack = [
   { name: 'Application', tech: ['Java', 'Spring Boot', 'Spring Batch', 'Spring Security', 'Hibernate', 'MapStruct', 'React', 'JSP'] },
   { name: 'Messaging', tech: ['SWIFT MT', 'ISO 20022', 'Apache Camel', 'Kafka', 'FTPS'] },
   { name: 'Data and identity', tech: ['PostgreSQL', 'Oracle', 'MySQL', 'Flyway', 'Keycloak'] },

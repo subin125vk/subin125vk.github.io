@@ -6,8 +6,8 @@
   --grey: #4b5160;
   --light: #eceef2;
   --alert: #ff9a8c;
-  --display: Anton, Impact, sans-serif;
-  --body: "Hanken Grotesk", system-ui, sans-serif;
+  --display: "Anton", Impact, sans-serif;
+  --body: "Hanken Grotesk Variable", system-ui, sans-serif;
   --mono: "JetBrains Mono", Consolas, Menlo, monospace;
   --gutter: clamp(20px, 5vw, 64px);
 }
@@ -71,7 +71,7 @@ h1 { font-size: clamp(68px, 11.4vw, 150px); line-height: 1.02; }
 
 /* Stack */
 .layer { border-top: 1.5px solid var(--ink); }
-#stack-list { margin-top: 40px; }
+.layers { margin-top: 40px; }
 .layer > h3 button { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 32px; width: 100%; min-height: 92px; padding: 18px 48px 18px 0; border: 0; background: transparent; text-align: left; position: relative; }
 .layer > h3 button::after { content: "+"; position: absolute; right: 4px; font: 32px/1 var(--body); }
 .layer > h3 button[aria-expanded=true] { color: var(--blue-dark); }
@@ -99,7 +99,6 @@ footer h2 { margin-bottom: 56px; font-size: clamp(56px, 10vw, 128px); }
 .project { display: flex; flex-direction: column; gap: 40px; padding-block: 24px 96px; }
 .project-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 .project h1 { margin: 32px 0 14px; font-size: clamp(48px, 7.4vw, 92px); line-height: 1.06; }
-.project h1:focus { outline: none; }
 .role { color: var(--grey); font-size: 21px; font-weight: 600; }
 .project header .button { margin-top: 22px; }
 .stage { display: flex; justify-content: center; }
